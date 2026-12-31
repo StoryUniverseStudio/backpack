@@ -4,7 +4,7 @@
   "name": "backpack",
   "title": "Backpack",
   "description": "An adjustable school backpack for Blender, with padded straps, zips and a front pocket.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/backpack",
@@ -94,25 +94,25 @@
   },
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/backpack-body": "1.1.0",
+      "StoryUniverseStudio/backpack-body": "1.1.1",
       "StoryUniverseStudio/coated-fabric": "1.2.0",
       "StoryUniverseStudio/leather-strap": "1.4.0",
       "StoryUniverseStudio/nylon-webbing": "1.0.0",
       "StoryUniverseStudio/padded-strap": "1.0.0",
       "StoryUniverseStudio/plastic": "1.1.1",
-      "StoryUniverseStudio/strap-adjuster": "1.0.0",
+      "StoryUniverseStudio/strap-adjuster": "1.0.1",
       "StoryUniverseStudio/suede": "1.0.1",
       "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.7.4",
-      "StoryUniverseStudio/backpack-body": "1.1.0",
+      "StoryUniverseStudio/asset-format": "1.8.0",
+      "StoryUniverseStudio/backpack-body": "1.1.1",
       "StoryUniverseStudio/coated-fabric": "1.2.0",
       "StoryUniverseStudio/leather-strap": "1.4.0",
       "StoryUniverseStudio/nylon-webbing": "1.0.0",
       "StoryUniverseStudio/padded-strap": "1.0.0",
       "StoryUniverseStudio/plastic": "1.1.1",
-      "StoryUniverseStudio/strap-adjuster": "1.0.0",
+      "StoryUniverseStudio/strap-adjuster": "1.0.1",
       "StoryUniverseStudio/suede": "1.0.1",
       "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
     }

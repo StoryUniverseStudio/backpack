@@ -117,5 +117,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.1:** uses the newest parts, whose flat faces now look flat at Background. Hero and Standard are the same as before
 - **1.1.0:** it opens, lies down and hangs, and the straps can be let out. **Main open**, **Pocket open**, **Position** and **Strap length** are new. The bottom ends of the straps are nearer the corners than before, the carrying loop is sewn flat, and it stands exactly on the ground
 - **1.0.0:** first version
