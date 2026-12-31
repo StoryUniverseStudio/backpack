@@ -4,7 +4,7 @@
   "name": "backpack",
   "title": "Backpack",
   "description": "An adjustable school backpack for Blender, with padded straps, zips and a front pocket.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/backpack",
@@ -41,6 +41,34 @@
             "description": "How much the top sinks"
           },
           {
+            "name": "Main open",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "The zip runs open first, then the front folds down"
+          },
+          {"name": "Pocket open", "type": "number", "unit": "factor", "default": 0.0, "min": 0.0, "max": 1.0},
+          {
+            "name": "Position",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 3,
+            "choices": ["Standing", "On its back", "On its front", "Hanging"],
+            "description": "Hanging is by its loop, against a wall. The origin is then at the hook, and on the ground otherwise. 0 Standing, 1 On its back, 2 On its front, 3 Hanging"
+          },
+          {
+            "name": "Strap length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.12,
+            "min": 0.1,
+            "max": 0.32,
+            "description": "From the buckle to the bottom of the bag"
+          },
+          {
             "name": "Colour",
             "type": "integer",
             "default": 0,
@@ -66,9 +94,9 @@
   },
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/backpack-body": "1.0.0",
-      "StoryUniverseStudio/coated-fabric": "1.1.0",
-      "StoryUniverseStudio/leather-strap": "1.3.0",
+      "StoryUniverseStudio/backpack-body": "1.1.0",
+      "StoryUniverseStudio/coated-fabric": "1.2.0",
+      "StoryUniverseStudio/leather-strap": "1.4.0",
       "StoryUniverseStudio/nylon-webbing": "1.0.0",
       "StoryUniverseStudio/padded-strap": "1.0.0",
       "StoryUniverseStudio/plastic": "1.1.1",
@@ -77,10 +105,10 @@
       "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.7.3",
-      "StoryUniverseStudio/backpack-body": "1.0.0",
-      "StoryUniverseStudio/coated-fabric": "1.1.0",
-      "StoryUniverseStudio/leather-strap": "1.3.0",
+      "StoryUniverseStudio/asset-format": "1.7.4",
+      "StoryUniverseStudio/backpack-body": "1.1.0",
+      "StoryUniverseStudio/coated-fabric": "1.2.0",
+      "StoryUniverseStudio/leather-strap": "1.4.0",
       "StoryUniverseStudio/nylon-webbing": "1.0.0",
       "StoryUniverseStudio/padded-strap": "1.0.0",
       "StoryUniverseStudio/plastic": "1.1.1",

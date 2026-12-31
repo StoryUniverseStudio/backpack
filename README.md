@@ -6,7 +6,9 @@ An adjustable school backpack for Blender, with padded straps, zips and a front 
 
 - **Everything is there:** padded straps, buckles, webbing, a carrying loop, zips and a front pocket
 - **Any size,** from a child's bag to a big one. The straps and pocket follow
-- **Full or empty,** upright or slouched
+- **It opens:** the bag and its pocket unzip and fold down, with a lining and a sleeve inside, and room for books
+- **Four positions:** standing, on its back, on its front, or hanging by its loop. The straps fall to suit each one
+- **Full or empty,** upright or slouched, with the straps let out or pulled up
 - **Five colours,** with or without a suede base
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds, built when you need them
 - **CC0:** free for anything, with no credit needed
@@ -23,7 +25,7 @@ python3 asset-format/asset_tool.py fetch backpack
 
 Then link or append the **Backpack** collection from `Backpack.blend`. It has no scripts inside.
 
-It starts at about 36 × 32 × 44 cm with its straps. Move or turn it with its **Backpack** empty, on the ground in the middle of the back. Made and tested in Blender 5.3. Older versions haven't been tested.
+It starts at about 36 × 32 × 44 cm with its straps. Move or turn it with its **Backpack** empty, on the ground in the middle of the back. Lying down, the empty is on the ground under the middle of the bag. Hanging, it is at the hook, on the wall. Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ## Changing it
 
@@ -36,9 +38,17 @@ Open `Backpack.blend`, select the **Backpack** empty and change its custom prope
 | Depth | 0.165 m. At the bottom, without the pocket | 0.09 to 0.26 m |
 | Fullness | 0.55 | 0 to 1 |
 | Slouch | 0.35. How much the top sinks | 0 to 1 |
+| Main open | 0. The zip runs open first, then the front folds down | 0 to 1 |
+| Pocket open | 0 | 0 to 1 |
+| Position | 0 | 0 is standing, 1 is on its back, 2 is on its front, 3 is hanging |
+| Strap length | 0.12 m. From the buckle to the bottom of the bag | 0.10 to 0.32 m |
 | Colour | 0 | 0 is navy, 1 is black, 2 is red, 3 is green, 4 is grey |
 | Suede base | 1 | 0 is off, 1 is on |
 | Wear | 0.35 | 0 to 1 |
+
+![An open backpack with a grey lining](images/open.jpg)
+
+![A red backpack on its back and a grey one on its front, with their straps fallen loosely](images/lying.jpg)
 
 ![Close-up of the shoulder straps and carrying loop](images/straps.jpg)
 
@@ -77,10 +87,14 @@ These are plain meshes that can't be adjusted, for finished scenes. They aren't 
 
 | Name | What it is | Faces: Hero, Standard, Background |
 |---|---|---|
-| Backpack | Navy, with a tan base | 577,000, 113,000, 3,300 |
-| Backpack black plain | All black | 573,000, 113,000, 3,100 |
-| Backpack red | Less full, and slouched | 568,000, 111,000, 3,300 |
-| Backpack small green | 27 × 36 cm | 526,000, 101,000, 3,200 |
+| Backpack | Navy, with a tan base | 595,000, 118,000, 3,600 |
+| Backpack black plain | All black | 591,000, 117,000, 3,400 |
+| Backpack red | Less full, and slouched | 590,000, 116,000, 3,500 |
+| Backpack small green | 27 × 36 cm | 541,000, 105,000, 3,400 |
+| Backpack open | Navy, open, with its pocket half open | 834,000, 147,000, 5,500 |
+| Backpack red on its back | Lying down, with loose straps | 622,000, 120,000, 3,600 |
+| Backpack grey on its front | Lying down, straps on top | 615,000, 119,000, 3,600 |
+| Backpack hanging | By its loop, against a wall | 617,000, 120,000, 3,600 |
 
 How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/main/RECIPES.md).
 
@@ -103,4 +117,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** it opens, lies down and hangs, and the straps can be let out. **Main open**, **Pocket open**, **Position** and **Strap length** are new. The bottom ends of the straps are nearer the corners than before, the carrying loop is sewn flat, and it stands exactly on the ground
 - **1.0.0:** first version

@@ -9,6 +9,28 @@
     {"name": "Fullness", "as": "F", "default": 0.55, "min": 0, "max": 1, "unit": "share"},
     {"name": "Slouch", "as": "S", "default": 0.35, "min": 0, "max": 1, "unit": "share", "about": "How much the top sinks"},
     {
+      "name": "Main open",
+      "as": "MO",
+      "default": 0.0,
+      "min": 0,
+      "max": 1,
+      "unit": "share",
+      "motion_lost": true,
+      "about": "The zip runs open first, then the front folds down"
+    },
+    {"name": "Pocket open", "as": "PO", "default": 0.0, "min": 0, "max": 1, "unit": "share", "motion_lost": true},
+    {
+      "name": "Position",
+      "as": "P",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "choices": [{"value": 0, "name": "Standing"}, {"value": 1, "name": "On its back"}, {"value": 2, "name": "On its front"}, {"value": 3, "name": "Hanging"}],
+      "about": "Hanging is by its loop, against a wall. The origin is then at the hook, and on the ground otherwise",
+      "motion_lost": true
+    },
+    {"name": "Strap length", "as": "SL", "default": 0.12, "min": 0.1, "max": 0.32, "unit": "m", "about": "From the buckle to the bottom of the bag"},
+    {
       "name": "Colour",
       "as": "C",
       "default": 0,
@@ -27,14 +49,92 @@
   ],
   "worked_out": {
     "Z0": "=H-0.052",
-    "Q": "=S*(1-F*0.5)*(Z0/H)*(Z0/H)",
-    "LY": "=-Q*0.03",
-    "LZ": "=Z0-Q*0.018",
-    "LX": "=S*(1-F*0.5)*0.01*sin(Z0/H*4.2)",
+    "Q": "=S*(1-F*0.5)*(Z0/H)*(Z0/H) if P==0 else 0",
+    "PH": "=min(H*0.545,H-0.07)",
+    "DP": "=min(0.05,D*0.32)",
+    "OV": "=(1-F*0.5)*pow(max(0,Z0-0.03-PH),2) if P==2 else 0",
+    "LY": "=-Q*0.03-OV",
+    "LZ": "=Z0-Q*0.018+(0.005 if P==3 else 0)",
+    "LX": "=S*(1-F*0.5)*0.01*sin(Z0/H*4.2) if P==0 else 0",
     "Y0": "=LY+0.0075",
-    "ZE": "=H*0.27",
-    "XE": "=W*0.30",
-    "EY": 0.052
+    "ZE": "=H*0.27 if P==0 else H*0.235 if P==1 else H*0.225 if P==2 else H*0.15",
+    "XE": "=W*0.39 if P==0 else W*0.5+0.034 if P==1 else W*0.43 if P==2 else W*0.42",
+    "EY": "=0.052 if P==0 else 0.0205 if P==1 else 0.0150 if P==2 else 0.030",
+    "G": 0.0285,
+    "EA": "=PH*0.3+0.03",
+    "EB": "=PH*0.85+0.03",
+    "HB": "=0.0375*B",
+    "TA": "=min(1,max(0,(EA-HB)/(H*0.55-HB)))",
+    "TB": "=min(1,max(0,(EB-HB)/(H*0.55-HB)))",
+    "KA": "=0.97-(1-F)*0.55*TA*TA*(3-2*TA)",
+    "KB": "=0.97-(1-F)*0.55*TB*TB*(3-2*TB)",
+    "FA": "=KA*(D*(1-0.42*pow(EA/H,1.6))+0.016+F*0.046+DP*(1-0.46*pow(0.3,1.4)))",
+    "FB": "=KB*(D*(1-0.42*pow(EB/H,1.6))+0.016+F*0.046+DP*(1-0.46*pow(0.85,1.4)))",
+    "SA": "=0.4*(FA-FB)/(EB-EA)",
+    "GL": "=FA-DP*0.5+EA*SA",
+    "TI": "=atan(SA)",
+    "LY2": "=0 if P==0 else 0.012 if P==1 else 0.012 if P==2 else 0",
+    "SW": "=-0.012 if P==0 else -0.004 if P==1 else -0.004 if P==2 else -0.012",
+    "SX": "=SL-0.12",
+    "J": "=min(1,MO*4)",
+    "JP": "=min(1,PO*4)",
+    "HX": "=0.034 if P==0 else 0.036 if P==1 else 0.036 if P==2 else 0.030",
+    "HT": "=0.020 if P==0 else 0.022 if P==1 else 0.022 if P==2 else 0.007",
+    "HM": "=0.026 if P==0 else 0.030 if P==1 else 0.030 if P==2 else 0.034",
+    "HH": "=0.056 if P==0 else 0.058 if P==1 else 0.052 if P==2 else 0.0715",
+    "HU": "=-0.004 if P==0 else -0.003 if P==1 else -0.002 if P==2 else -0.004",
+    "HY": "=0.012 if P==0 else 0.005 if P==1 else -0.004 if P==2 else 0.014",
+    "AX": "=0.057 if P==0 else 0.056 if P==1 else 0.057 if P==2 else 0.057",
+    "AY": "=0.010 if P==0 else 0.012 if P==1 else 0.014 if P==2 else 0.012",
+    "AZ": "=0.031 if P==0 else 0.025 if P==1 else 0.027 if P==2 else 0.030",
+    "BX": "=0.062 if P==0 else 0.056 if P==1 else 0.060 if P==2 else 0.060",
+    "BY": "=0.036 if P==0 else G-Y0-0.0103 if P==1 else 0.024 if P==2 else 0.029",
+    "BZ": "=0.014 if P==0 else 0.004 if P==1 else 0.012 if P==2 else 0.016",
+    "CX": "=0.072 if P==0 else 0.108 if P==1 else 0.078 if P==2 else 0.070",
+    "CY": "=EY+0.010 if P==0 else G-0.0103 if P==1 else 0.018 if P==2 else 0.034",
+    "CZ": "=0.30 if P==0 else 0.40 if P==1 else 0.30 if P==2 else 0.30",
+    "DX": "=0.084 if P==0 else W/2+0.012 if P==1 else W*0.32 if P==2 else 0.082",
+    "DY": "=EY+0.012 if P==0 else G-0.0103 if P==1 else 0.0165 if P==2 else 0.033",
+    "DZ": "=0.62 if P==0 else 0.66 if P==1 else 0.64 if P==2 else 0.64",
+    "UX": "=0.12 if P==0 else 0.10 if P==1 else 0.10 if P==2 else 0.02",
+    "UY": "=-0.26 if P==0 else 0 if P==1 else 0.02 if P==2 else -0.04",
+    "UN": "=sqrt(UX*UX+UY*UY+1)",
+    "VX": "=UX/UN",
+    "VY": "=UY/UN",
+    "VZ": "=-1/UN",
+    "LE": "=max(0.03,0.36-SL)*0.45",
+    "OF": "=max(0,LE*0.55+0.022-ZE) if P==0 else 0",
+    "OG": "=max(0,LE+0.022-ZE) if P==0 else 0",
+    "ML": "=--1*VX+0*VY",
+    "OL": "=sqrt(pow(-1-ML*-1*VX,2)+pow(0-ML*VY,2)+pow(ML*VZ,2))",
+    "PXL": "=(-1-ML*-1*VX)/OL",
+    "PYL": "=(0-ML*VY)/OL",
+    "PZL": "=-ML*VZ/OL",
+    "NXL": "=VY*PZL-VZ*PYL",
+    "NYL": "=VZ*PXL--1*VX*PZL",
+    "NZL": "=-1*VX*PYL-VY*PXL",
+    "BXL": "=LX*0.5+-1*(XE)",
+    "MR": "=-1*VX+0*VY",
+    "OR": "=sqrt(pow(-1-MR*1*VX,2)+pow(0-MR*VY,2)+pow(MR*VZ,2))",
+    "PXR": "=(-1-MR*1*VX)/OR",
+    "PYR": "=(0-MR*VY)/OR",
+    "PZR": "=-MR*VZ/OR",
+    "NXR": "=VY*PZR-VZ*PYR",
+    "NYR": "=VZ*PXR-1*VX*PZR",
+    "NZR": "=1*VX*PYR-VY*PXR",
+    "BXR": "=LX*0.5+1*(XE+LY2)",
+    "WA": "=XE*0.7+W*0.135 if P==0 else XE+0.012+SX*0.1 if P==1 else W*0.432 if P==2 else W*0.425",
+    "WB": "=EY*0.55+SX*0.55 if P==0 else G-0.013 if P==1 else 0.017 if P==2 else 0.036",
+    "WC": "=max(0.003,ZE*0.52-SX*0.7) if P==0 else 0.004-SX*0.45 if P==1 else -0.015-SX*0.25 if P==2 else 0.010-SX*0.5",
+    "WD": "=W*0.43 if P==0 else W/2+0.014+SX*0.05 if P==1 else W*0.437 if P==2 else W*0.432",
+    "WE": "=0.022+SX*0.2 if P==0 else G-0.013 if P==1 else -0.012-SX*0.35 if P==2 else 0.007",
+    "WF": "=max(0.003,0.045-SX*0.6) if P==0 else -0.022-SX*0.5 if P==1 else -0.020-SX*0.25 if P==2 else 0.008-SX*0.5",
+    "WG": "=0.012+SX*0.05 if P==0 else G-0.0135 if P==1 else 0.0065 if P==2 else 0.0065",
+    "WH": "=max(0.003,0.040-SX*0.4) if P==0 else 0.008-SX*0.1 if P==1 else -0.011 if P==2 else 0.014-SX*0.1",
+    "WI": "=0.007 if P==0 else 0.009 if P==1 else 0.009 if P==2 else 0.006",
+    "WJ": "=0.045 if P==0 else 0.030 if P==1 else 0.012 if P==2 else 0.030",
+    "LO": "=0.004 if P==0 else 0.002 if P==1 else 0.0015 if P==2 else 0.004",
+    "LP": "=0.003 if P==0 else 0.003 if P==1 else 0.002 if P==2 else 0.003"
   },
   "uses": {
     "backpack-body": "github:StoryUniverseStudio/backpack-body",
@@ -59,6 +159,8 @@
     "Red pack cloth": "coated-fabric/Coated fabric",
     "Green pack cloth": "coated-fabric/Coated fabric",
     "Grey pack cloth": "coated-fabric/Coated fabric",
+    "Grey lining": "coated-fabric/Coated fabric",
+    "Black lining": "coated-fabric/Coated fabric",
     "Suede": "suede/Suede",
     "Black webbing": "nylon-webbing/Nylon webbing",
     "Grey webbing": "nylon-webbing/Nylon webbing",
@@ -66,6 +168,17 @@
     "Black plastic": "plastic/Plastic",
     "Zinc-plated steel": "zinc-plated-steel/Zinc-plated steel"
   },
+  "places": [
+    {
+      "name": "bag",
+      "at": [
+        0,
+        "=0 if P==0 else -H/2 if P==1 else H/2 if P==2 else -0.0435",
+        "=0.0025 if P==0 else G+0.0005 if P==1 else GL*cos(TI)+0.0022 if P==2 else -LZ-0.066"
+      ],
+      "turn": ["=0 if P==0 else -1.570796 if P==1 else 1.570796+TI if P==2 else 0", 0, 0]
+    }
+  ],
   "pieces": [
     {
       "name": "body",
@@ -80,17 +193,25 @@
         "Base height": "=0.075*B",
         "Fullness": "=F",
         "Slouch": "=S",
-        "Edge wear": "=A"
+        "Edge wear": "=A",
+        "Position": "=P+2",
+        "Main open": "=MO",
+        "Pocket open": "=PO",
+        "Slider 1": "=0.10-0.05*J",
+        "Slider 2": "=0.17+0.78*J",
+        "Pocket slider": "=0.9-0.85*JP"
       },
       "materials": {
         "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Lining": {"choose": "=1 if C==1 else 0", "from": ["Grey lining", "Black lining"]},
         "Base": "Suede",
         "Piping": "Black webbing",
         "Thread": "Grey webbing",
         "Zip tape": "Black zip tape",
         "Zip coil": "Black plastic",
         "Zip metal": "Zinc-plated steel"
-      }
+      },
+      "on": "bag"
     },
     {
       "name": "pocket",
@@ -106,17 +227,25 @@
         "Base height": "=0.075*B",
         "Fullness": "=F",
         "Slouch": "=S",
-        "Edge wear": "=A"
+        "Edge wear": "=A",
+        "Position": "=P+2",
+        "Main open": "=MO",
+        "Pocket open": "=PO",
+        "Slider 1": "=0.10-0.05*J",
+        "Slider 2": "=0.17+0.78*J",
+        "Pocket slider": "=0.9-0.85*JP"
       },
       "materials": {
         "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Lining": {"choose": "=1 if C==1 else 0", "from": ["Grey lining", "Black lining"]},
         "Base": "Suede",
         "Piping": "Black webbing",
         "Thread": "Grey webbing",
         "Zip tape": "Black zip tape",
         "Zip coil": "Black plastic",
         "Zip metal": "Zinc-plated steel"
-      }
+      },
+      "on": "bag"
     },
     {
       "name": "main zip",
@@ -132,17 +261,25 @@
         "Base height": "=0.075*B",
         "Fullness": "=F",
         "Slouch": "=S",
-        "Edge wear": "=A"
+        "Edge wear": "=A",
+        "Position": "=P+2",
+        "Main open": "=MO",
+        "Pocket open": "=PO",
+        "Slider 1": "=0.10-0.05*J",
+        "Slider 2": "=0.17+0.78*J",
+        "Pocket slider": "=0.9-0.85*JP"
       },
       "materials": {
         "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Lining": {"choose": "=1 if C==1 else 0", "from": ["Grey lining", "Black lining"]},
         "Base": "Suede",
         "Piping": "Black webbing",
         "Thread": "Grey webbing",
         "Zip tape": "Black zip tape",
         "Zip coil": "Black plastic",
         "Zip metal": "Zinc-plated steel"
-      }
+      },
+      "on": "bag"
     },
     {
       "name": "pocket zip",
@@ -158,22 +295,43 @@
         "Base height": "=0.075*B",
         "Fullness": "=F",
         "Slouch": "=S",
-        "Edge wear": "=A"
+        "Edge wear": "=A",
+        "Position": "=P+2",
+        "Main open": "=MO",
+        "Pocket open": "=PO",
+        "Slider 1": "=0.10-0.05*J",
+        "Slider 2": "=0.17+0.78*J",
+        "Pocket slider": "=0.9-0.85*JP"
       },
       "materials": {
         "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Lining": {"choose": "=1 if C==1 else 0", "from": ["Grey lining", "Black lining"]},
         "Base": "Suede",
         "Piping": "Black webbing",
         "Thread": "Grey webbing",
         "Zip tape": "Black zip tape",
         "Zip coil": "Black plastic",
         "Zip metal": "Zinc-plated steel"
-      }
+      },
+      "on": "bag"
     },
     {
       "name": "back band",
       "path": {
-        "points": [["=LX-0.099", "=Y0-0.009", "=LZ"], ["=LX-0.05", "=Y0", "=LZ"], ["=LX+0.05", "=Y0", "=LZ"], ["=LX+0.099", "=Y0-0.009", "=LZ"]],
+        "points": [
+          ["=LX-0.1", "=Y0-0.0085", "=LZ-0.009"],
+          ["=LX-0.0955", "=Y0-0.004", "=LZ-0.009"],
+          ["=LX-0.09", "=Y0+0.0045", "=LZ-0.009"],
+          ["=LX-0.06", "=Y0+0.006", "=LZ-0.009"],
+          ["=LX-0.026", "=Y0+0.0045", "=LZ-0.009"],
+          ["=LX-0.01", "=Y0+0.001", "=LZ-0.009"],
+          ["=LX+0.01", "=Y0+0.001", "=LZ-0.009"],
+          ["=LX+0.026", "=Y0+0.0045", "=LZ-0.009"],
+          ["=LX+0.06", "=Y0+0.006", "=LZ-0.009"],
+          ["=LX+0.09", "=Y0+0.0045", "=LZ-0.009"],
+          ["=LX+0.0955", "=Y0-0.004", "=LZ-0.009"],
+          ["=LX+0.1", "=Y0-0.0085", "=LZ-0.009"]
+        ],
         "smooth": true
       },
       "part": "Leather strap",
@@ -192,18 +350,19 @@
         "Across": [0, 0, 1],
         "Seed": 3
       },
-      "materials": {"Leather": "Black webbing", "Thread": "Grey webbing"}
+      "materials": {"Leather": "Black webbing", "Thread": "Grey webbing"},
+      "on": "bag"
     },
     {
       "name": "haul loop",
       "path": {
         "points": [
-          ["=LX-0.032", "=Y0-0.0165", "=LZ-0.004"],
-          ["=LX-0.034", "=Y0-0.009", "=LZ+0.026"],
-          ["=LX-0.020", "=Y0+0.012", "=LZ+0.056"],
-          ["=LX+0.020", "=Y0+0.012", "=LZ+0.056"],
-          ["=LX+0.034", "=Y0-0.009", "=LZ+0.026"],
-          ["=LX+0.032", "=Y0-0.0165", "=LZ-0.004"]
+          ["=LX-0.032", "=Y0-0.0080", "=LZ-0.010"],
+          ["=LX-HX", "=Y0+HU", "=LZ+HM"],
+          ["=LX-HT", "=Y0+HY", "=LZ+HH"],
+          ["=LX+HT", "=Y0+HY", "=LZ+HH"],
+          ["=LX+HX", "=Y0+HU", "=LZ+HM"],
+          ["=LX+0.032", "=Y0-0.0080", "=LZ-0.010"]
         ],
         "smooth": true
       },
@@ -219,53 +378,58 @@
         "Unevenness": 0.35,
         "Dirt": "=A*0.4",
         "Edge wear": "=A",
-        "Across": [0, 1, 0],
+        "Across": [1, 0, 0],
+        "Across in the middle": [0, 1, 0],
         "Seed": 4
       },
-      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"},
+      "on": "bag"
     },
     {
       "name": "left shoulder strap",
       "path": {
         "points": [
-          ["=LX+-1*0.056", "=Y0-0.004", "=LZ-0.014"],
-          ["=LX+-1*0.056", "=Y0-0.003", "=LZ+0.012"],
-          ["=LX+-1*0.057", "=Y0+0.010", "=LZ+0.031"],
-          ["=LX*0.5+-1*(0.062)", "=Y0+0.036", "=LZ+0.014"],
-          ["=LX*0.5+-1*(0.072)", "=EY+0.010", "=LZ-(LZ-ZE)*0.30"],
-          ["=LX*0.5+-1*(0.084)", "=EY+0.012", "=LZ-(LZ-ZE)*0.62"],
-          ["=LX*0.5+-1*(XE)", "=EY", "=ZE+0.03"],
-          ["=LX*0.5+-1*(XE+0.004)", "=EY-0.008", "=ZE"]
+          ["=LX+-1*0.056", "=Y0-0.0045", "=LZ-0.012"],
+          ["=LX+-1*0.056", "=Y0-0.0030", "=LZ+0.010"],
+          ["=LX+-1*AX", "=Y0+AY", "=LZ+AZ"],
+          ["=LX*0.5+-1*(BX)", "=Y0+BY", "=LZ+BZ"],
+          ["=LX*0.5+-1*(CX)", "=CY", "=LZ-(LZ-ZE)*CZ"],
+          ["=LX*0.5+-1*(DX)", "=DY", "=LZ-(LZ-ZE)*DZ"],
+          ["=BXL+-1*VX*-0.034+NXL*(0)", "=EY+VY*-0.034+NYL*(0)", "=ZE+VZ*-0.034+NZL*(0)"],
+          ["=BXL+-1*VX*-0.004+NXL*(0)", "=EY+VY*-0.004+NYL*(0)", "=ZE+VZ*-0.004+NZL*(0)"]
         ],
         "smooth": true
       },
       "part": "Padded strap",
-      "settings": {"Across": [-1, 0, 0], "Sway": 0.012, "End width": 0.036, "Seed": 5, "Edge wear": "=A"},
+      "settings": {"Thickness": "=0.0105 if P==1 else 0.013", "Across": [-1, 0, 0], "Sway": "=-1*SW", "End width": 0.036, "Seed": 5, "Edge wear": "=A"},
       "materials": {
         "Cover": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
         "Edge": "Black webbing",
         "Thread": "Grey webbing"
-      }
+      },
+      "on": "bag"
     },
     {
       "name": "left adjuster",
-      "at": ["=LX*0.5+-1*(XE+0.0062)", "=EY-0.0135", "=ZE-0.017"],
-      "x": [-0.12, -0.26, -0.958],
-      "y": [-1, 0, 0.125],
+      "at": ["=BXL+-1*VX*0.0155+NXL*(-0.0045)", "=EY+VY*0.0155+NYL*(-0.0045)", "=ZE+VZ*0.0155+NZL*(-0.0045)"],
+      "turn": ["=atan2(PZL,NZL)", "=-asin(VZ)", "=atan2(VY,-1*VX)"],
       "part": "Strap adjuster",
       "settings": {"Seed": 7, "Edge wear": "=A"},
-      "materials": {"Plastic": "Black plastic"}
+      "materials": {"Plastic": "Black plastic"},
+      "on": "bag"
     },
     {
       "name": "left webbing",
       "path": {
         "points": [
-          ["=LX*0.5+-1*(XE+0.003)", "=EY-0.0085", "=ZE+0.016"],
-          ["=LX*0.5+-1*(XE+0.006)", "=EY-0.0125", "=ZE-0.012"],
-          ["=LX*0.5+-1*(XE+0.009)", "=EY-0.0165", "=ZE-0.030"],
-          ["=LX*0.5+-1*(XE*0.45+(W/2)*0.55)", "=EY*0.38", "=ZE*0.62"],
-          ["=LX*0.5+-1*(W/2-0.018)", 0.006, 0.05],
-          ["=LX*0.5+-1*(W/2-0.015)", -0.006, 0.04]
+          ["=BXL+-1*VX*-0.016+NXL*(-0.0045)", "=EY+VY*-0.016+NYL*(-0.0045)", "=ZE+VZ*-0.016+NZL*(-0.0045)"],
+          ["=BXL+-1*VX*0.012+NXL*(-0.0045)", "=EY+VY*0.012+NYL*(-0.0045)", "=ZE+VZ*0.012+NZL*(-0.0045)"],
+          ["=BXL+-1*VX*0.034+NXL*(-0.0045)", "=EY+VY*0.034+NYL*(-0.0045)", "=ZE+VZ*0.034+NZL*(-0.0045)"],
+          ["=LX*0.5+-1*(WA)", "=WB", "=WC"],
+          ["=LX*0.5+-1*(WD)", "=WE", "=WF"],
+          ["=LX*0.5+-1*(W/2-0.018)", "=WG", "=WH"],
+          ["=LX*0.5+-1*(W/2-0.017)", "=WI", "=WJ"],
+          ["=LX*0.5+-1*(W/2-0.015)", 0, 0.043]
         ],
         "smooth": true
       },
@@ -282,18 +446,24 @@
         "Dirt": "=A*0.4",
         "Edge wear": "=A",
         "Across": [-1, 0, 0],
+        "Across in the middle": [0, "=-1 if P==1 else 0", 0],
         "Seed": 9
       },
-      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"},
+      "on": "bag"
     },
     {
       "name": "left loose end",
       "path": {
         "points": [
-          ["=LX*0.5+-1*(XE+0.0055)", "=EY-0.0085", "=ZE-0.014"],
-          ["=LX*0.5+-1*(XE+0.008)", "=EY-0.004", "=ZE-0.026"],
-          ["=LX*0.5+-1*(XE+0.010)", "=EY+0.002", "=ZE-0.05"],
-          ["=LX*0.5+-1*(XE+0.006)", "=EY+0.001", "=max(0.03,ZE-0.085)"]
+          ["=BXL+-1*VX*0.01+NXL*(-0.001)", "=EY+VY*0.01+NYL*(-0.001)", "=ZE+VZ*0.01+NZL*(-0.001)"],
+          ["=BXL+-1*VX*(0.018+LE*0.1)+NXL*(0.0015)", "=EY+VY*(0.018+LE*0.1)+NYL*(0.0015)", "=ZE+VZ*(0.018+LE*0.1)+NZL*(0.0015)"],
+          [
+            "=BXL+-1*VX*(0.018+LE*0.55)+NXL*(LO)",
+            "=EY+VY*(0.018+LE*0.55)+NYL*(LO)+OF",
+            "=max(ZE+VZ*(0.018+LE*0.55)+NZL*(LO),0.0035 if P==0 else 0-9)"
+          ],
+          ["=BXL+-1*VX*(0.018+LE)+NXL*(LP)", "=EY+VY*(0.018+LE)+NYL*(LP)+OG", "=max(ZE+VZ*(0.018+LE)+NZL*(LP),0.0035 if P==0 else 0-9)"]
         ],
         "smooth": true
       },
@@ -312,50 +482,54 @@
         "Across": [-1, 0, 0],
         "Seed": 11
       },
-      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"},
+      "on": "bag"
     },
     {
       "name": "right shoulder strap",
       "path": {
         "points": [
-          ["=LX+1*0.056", "=Y0-0.004", "=LZ-0.014"],
-          ["=LX+1*0.056", "=Y0-0.003", "=LZ+0.012"],
-          ["=LX+1*0.057", "=Y0+0.010", "=LZ+0.031"],
-          ["=LX*0.5+1*(0.062)", "=Y0+0.036", "=LZ+0.014"],
-          ["=LX*0.5+1*(0.072)", "=EY+0.010", "=LZ-(LZ-ZE)*0.30"],
-          ["=LX*0.5+1*(0.084)", "=EY+0.012", "=LZ-(LZ-ZE)*0.62"],
-          ["=LX*0.5+1*(XE)", "=EY", "=ZE+0.03"],
-          ["=LX*0.5+1*(XE+0.004)", "=EY-0.008", "=ZE"]
+          ["=LX+1*0.056", "=Y0-0.0045", "=LZ-0.012"],
+          ["=LX+1*0.056", "=Y0-0.0030", "=LZ+0.010"],
+          ["=LX+1*AX", "=Y0+AY", "=LZ+AZ"],
+          ["=LX*0.5+1*(BX)", "=Y0+BY", "=LZ+BZ"],
+          ["=LX*0.5+1*(CX+LY2)", "=CY", "=LZ-(LZ-ZE)*CZ"],
+          ["=LX*0.5+1*(DX+LY2)", "=DY", "=LZ-(LZ-ZE)*DZ"],
+          ["=BXR+1*VX*-0.034+NXR*(0)", "=EY+VY*-0.034+NYR*(0)", "=ZE+VZ*-0.034+NZR*(0)"],
+          ["=BXR+1*VX*-0.004+NXR*(0)", "=EY+VY*-0.004+NYR*(0)", "=ZE+VZ*-0.004+NZR*(0)"]
         ],
         "smooth": true
       },
       "part": "Padded strap",
-      "settings": {"Across": [-1, 0, 0], "Sway": -0.012, "End width": 0.036, "Seed": 6, "Edge wear": "=A"},
+      "settings": {"Thickness": "=0.0105 if P==1 else 0.013", "Across": [-1, 0, 0], "Sway": "=1*SW", "End width": 0.036, "Seed": 6, "Edge wear": "=A"},
       "materials": {
         "Cover": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
         "Edge": "Black webbing",
         "Thread": "Grey webbing"
-      }
+      },
+      "on": "bag"
     },
     {
       "name": "right adjuster",
-      "at": ["=LX*0.5+1*(XE+0.0062)", "=EY-0.0135", "=ZE-0.017"],
-      "x": [0.12, -0.26, -0.958],
-      "y": [-1, 0, -0.125],
+      "at": ["=BXR+1*VX*0.0155+NXR*(-0.0045)", "=EY+VY*0.0155+NYR*(-0.0045)", "=ZE+VZ*0.0155+NZR*(-0.0045)"],
+      "turn": ["=atan2(PZR,NZR)", "=-asin(VZ)", "=atan2(VY,1*VX)"],
       "part": "Strap adjuster",
       "settings": {"Seed": 8, "Edge wear": "=A"},
-      "materials": {"Plastic": "Black plastic"}
+      "materials": {"Plastic": "Black plastic"},
+      "on": "bag"
     },
     {
       "name": "right webbing",
       "path": {
         "points": [
-          ["=LX*0.5+1*(XE+0.003)", "=EY-0.0085", "=ZE+0.016"],
-          ["=LX*0.5+1*(XE+0.006)", "=EY-0.0125", "=ZE-0.012"],
-          ["=LX*0.5+1*(XE+0.009)", "=EY-0.0165", "=ZE-0.030"],
-          ["=LX*0.5+1*(XE*0.45+(W/2)*0.55)", "=EY*0.38", "=ZE*0.62"],
-          ["=LX*0.5+1*(W/2-0.018)", 0.006, 0.05],
-          ["=LX*0.5+1*(W/2-0.015)", -0.006, 0.04]
+          ["=BXR+1*VX*-0.016+NXR*(-0.0045)", "=EY+VY*-0.016+NYR*(-0.0045)", "=ZE+VZ*-0.016+NZR*(-0.0045)"],
+          ["=BXR+1*VX*0.012+NXR*(-0.0045)", "=EY+VY*0.012+NYR*(-0.0045)", "=ZE+VZ*0.012+NZR*(-0.0045)"],
+          ["=BXR+1*VX*0.034+NXR*(-0.0045)", "=EY+VY*0.034+NYR*(-0.0045)", "=ZE+VZ*0.034+NZR*(-0.0045)"],
+          ["=LX*0.5+1*(WA)", "=WB", "=WC"],
+          ["=LX*0.5+1*(WD)", "=WE", "=WF"],
+          ["=LX*0.5+1*(W/2-0.018)", "=WG", "=WH"],
+          ["=LX*0.5+1*(W/2-0.017)", "=WI", "=WJ"],
+          ["=LX*0.5+1*(W/2-0.015)", 0, 0.043]
         ],
         "smooth": true
       },
@@ -372,18 +546,24 @@
         "Dirt": "=A*0.4",
         "Edge wear": "=A",
         "Across": [-1, 0, 0],
+        "Across in the middle": [0, "=1 if P==1 else 0", 0],
         "Seed": 10
       },
-      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"},
+      "on": "bag"
     },
     {
       "name": "right loose end",
       "path": {
         "points": [
-          ["=LX*0.5+1*(XE+0.0055)", "=EY-0.0085", "=ZE-0.014"],
-          ["=LX*0.5+1*(XE+0.008)", "=EY-0.004", "=ZE-0.026"],
-          ["=LX*0.5+1*(XE+0.010)", "=EY+0.002", "=ZE-0.05"],
-          ["=LX*0.5+1*(XE+0.006)", "=EY+0.001", "=max(0.03,ZE-0.085)"]
+          ["=BXR+1*VX*0.01+NXR*(-0.001)", "=EY+VY*0.01+NYR*(-0.001)", "=ZE+VZ*0.01+NZR*(-0.001)"],
+          ["=BXR+1*VX*(0.018+LE*0.1)+NXR*(0.0015)", "=EY+VY*(0.018+LE*0.1)+NYR*(0.0015)", "=ZE+VZ*(0.018+LE*0.1)+NZR*(0.0015)"],
+          [
+            "=BXR+1*VX*(0.018+LE*0.55)+NXR*(LO)",
+            "=EY+VY*(0.018+LE*0.55)+NYR*(LO)+OF",
+            "=max(ZE+VZ*(0.018+LE*0.55)+NZR*(LO),0.0035 if P==0 else 0-9)"
+          ],
+          ["=BXR+1*VX*(0.018+LE)+NXR*(LP)", "=EY+VY*(0.018+LE)+NYR*(LP)+OG", "=max(ZE+VZ*(0.018+LE)+NZR*(LP),0.0035 if P==0 else 0-9)"]
         ],
         "smooth": true
       },
@@ -402,13 +582,18 @@
         "Across": [-1, 0, 0],
         "Seed": 12
       },
-      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"},
+      "on": "bag"
     }
   ],
   "ready_made": [
     {"name": "Backpack"},
     {"name": "Backpack black plain", "settings": {"Colour": 1, "Suede base": 0}},
     {"name": "Backpack red", "settings": {"Colour": 2, "Fullness": 0.05, "Slouch": 0.9}},
-    {"name": "Backpack small green", "settings": {"Width": 0.27, "Height": 0.36, "Depth": 0.13, "Colour": 3}}
+    {"name": "Backpack small green", "settings": {"Width": 0.27, "Height": 0.36, "Depth": 0.13, "Colour": 3}},
+    {"name": "Backpack open", "settings": {"Main open": 0.85, "Pocket open": 0.5, "Strap length": 0.2}},
+    {"name": "Backpack red on its back", "settings": {"Colour": 2, "Position": 1, "Fullness": 0.35, "Strap length": 0.2}},
+    {"name": "Backpack grey on its front", "settings": {"Colour": 4, "Position": 2, "Fullness": 0.4, "Strap length": 0.22}},
+    {"name": "Backpack hanging", "settings": {"Position": 3, "Strap length": 0.24}}
   ]
 }

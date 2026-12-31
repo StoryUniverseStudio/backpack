@@ -16,15 +16,17 @@ An assembly of separate objects that follow one control object. The pieces come 
 
 - **Origin:** the **Backpack** empty is on the ground, in the middle of the back edge. The back faces +Y, and the pocket -Y.
 - **Pieces:** `Backpack, <part>`, such as `Backpack, body`, `Backpack, main zip` and `Backpack, left shoulder strap`.
-- **The straps are stiff curves.** They don't fall by themselves when you tip the bag.
+- **Position turns the whole bag,** and the empty stays level. The straps are worked out for those four positions only. If you tip the empty yourself, they don't fall any further.
+- **Main open runs the zip in its first quarter,** then folds the front down. **Pocket open** does the same.
+- **It's hollow.** Put books in as separate objects. Leave about 10 mm all round for the lining, the facing behind the straps and the creases.
 
 ## Known traps
 
-- **Stand it about 3 mm up.** The cord round the base dips just below the origin.
-- **The bag is solid to look at, and doesn't open.** The zips only show where the sliders are.
+- **Its lowest point is on the ground,** to within 1 mm in most settings and 3 mm in all of them. Don't lift it.
+- **Hanging needs a hook,** which isn't included. Put the empty where the hook meets the wall. The bag faces -Y.
 - **Ready-made versions aren't stored here.** Build them with `--make`, and don't commit them.
 - **Unused pieces are hidden, not deleted.** In `Backpack.blend`, drivers set `hide_render` and `hide_viewport`.
 
 ## Change it
 
-Edit `Backpack.json` and build it again. Look at the tops of the straps and the buckles at the smallest and largest sizes.
+Edit `Backpack.json` and build it again. Look at the tops of the straps and the buckles at the smallest and largest sizes, in every position. The rest line for lying on its front is worked out both here and in Backpack body, so change them together.
