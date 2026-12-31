@@ -1,0 +1,414 @@
+{
+  "recipe": 1,
+  "name": "Backpack",
+  "size": 0.2,
+  "controls": [
+    {"name": "Width", "as": "W", "default": 0.33, "min": 0.24, "max": 0.42, "unit": "m"},
+    {"name": "Height", "as": "H", "default": 0.43, "min": 0.32, "max": 0.56, "unit": "m"},
+    {"name": "Depth", "as": "D", "default": 0.165, "min": 0.09, "max": 0.26, "unit": "m", "about": "At the bottom, without the pocket"},
+    {"name": "Fullness", "as": "F", "default": 0.55, "min": 0, "max": 1, "unit": "share"},
+    {"name": "Slouch", "as": "S", "default": 0.35, "min": 0, "max": 1, "unit": "share", "about": "How much the top sinks"},
+    {
+      "name": "Colour",
+      "as": "C",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "choices": [
+        {"value": 0, "name": "Navy"},
+        {"value": 1, "name": "Black"},
+        {"value": 2, "name": "Red"},
+        {"value": 3, "name": "Green"},
+        {"value": 4, "name": "Grey"}
+      ]
+    },
+    {"name": "Suede base", "as": "B", "default": 1, "min": 0, "max": 1, "on_off": true},
+    {"name": "Wear", "as": "A", "default": 0.35, "min": 0, "max": 1, "unit": "share"}
+  ],
+  "worked_out": {
+    "Z0": "=H-0.052",
+    "Q": "=S*(1-F*0.5)*(Z0/H)*(Z0/H)",
+    "LY": "=-Q*0.03",
+    "LZ": "=Z0-Q*0.018",
+    "LX": "=S*(1-F*0.5)*0.01*sin(Z0/H*4.2)",
+    "Y0": "=LY+0.0075",
+    "ZE": "=H*0.27",
+    "XE": "=W*0.30",
+    "EY": 0.052
+  },
+  "uses": {
+    "backpack-body": "github:StoryUniverseStudio/backpack-body",
+    "coated-fabric": "github:StoryUniverseStudio/coated-fabric",
+    "leather-strap": "github:StoryUniverseStudio/leather-strap",
+    "nylon-webbing": "github:StoryUniverseStudio/nylon-webbing",
+    "padded-strap": "github:StoryUniverseStudio/padded-strap",
+    "plastic": "github:StoryUniverseStudio/plastic",
+    "strap-adjuster": "github:StoryUniverseStudio/strap-adjuster",
+    "suede": "github:StoryUniverseStudio/suede",
+    "zinc-plated-steel": "github:StoryUniverseStudio/zinc-plated-steel"
+  },
+  "parts": {
+    "Backpack body": "backpack-body/Backpack body",
+    "Padded strap": "padded-strap/Padded strap",
+    "Strap adjuster": "strap-adjuster/Strap adjuster",
+    "Leather strap": "leather-strap/Leather strap"
+  },
+  "materials": {
+    "Navy pack cloth": "coated-fabric/Coated fabric",
+    "Black pack cloth": "coated-fabric/Coated fabric",
+    "Red pack cloth": "coated-fabric/Coated fabric",
+    "Green pack cloth": "coated-fabric/Coated fabric",
+    "Grey pack cloth": "coated-fabric/Coated fabric",
+    "Suede": "suede/Suede",
+    "Black webbing": "nylon-webbing/Nylon webbing",
+    "Grey webbing": "nylon-webbing/Nylon webbing",
+    "Black zip tape": "nylon-webbing/Nylon webbing",
+    "Black plastic": "plastic/Plastic",
+    "Zinc-plated steel": "zinc-plated-steel/Zinc-plated steel"
+  },
+  "pieces": [
+    {
+      "name": "body",
+      "part": "Backpack body",
+      "settings": {
+        "Width": "=W",
+        "Height": "=H",
+        "Depth": "=D",
+        "Pocket width": "=W*0.80",
+        "Pocket height": "=H*0.545",
+        "Pocket depth": "=min(0.05,D*0.32)",
+        "Base height": "=0.075*B",
+        "Fullness": "=F",
+        "Slouch": "=S",
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Base": "Suede",
+        "Piping": "Black webbing",
+        "Thread": "Grey webbing",
+        "Zip tape": "Black zip tape",
+        "Zip coil": "Black plastic",
+        "Zip metal": "Zinc-plated steel"
+      }
+    },
+    {
+      "name": "pocket",
+      "part": "Backpack body",
+      "settings": {
+        "Part": "Pocket",
+        "Width": "=W",
+        "Height": "=H",
+        "Depth": "=D",
+        "Pocket width": "=W*0.80",
+        "Pocket height": "=H*0.545",
+        "Pocket depth": "=min(0.05,D*0.32)",
+        "Base height": "=0.075*B",
+        "Fullness": "=F",
+        "Slouch": "=S",
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Base": "Suede",
+        "Piping": "Black webbing",
+        "Thread": "Grey webbing",
+        "Zip tape": "Black zip tape",
+        "Zip coil": "Black plastic",
+        "Zip metal": "Zinc-plated steel"
+      }
+    },
+    {
+      "name": "main zip",
+      "part": "Backpack body",
+      "settings": {
+        "Part": "Main zip",
+        "Width": "=W",
+        "Height": "=H",
+        "Depth": "=D",
+        "Pocket width": "=W*0.80",
+        "Pocket height": "=H*0.545",
+        "Pocket depth": "=min(0.05,D*0.32)",
+        "Base height": "=0.075*B",
+        "Fullness": "=F",
+        "Slouch": "=S",
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Base": "Suede",
+        "Piping": "Black webbing",
+        "Thread": "Grey webbing",
+        "Zip tape": "Black zip tape",
+        "Zip coil": "Black plastic",
+        "Zip metal": "Zinc-plated steel"
+      }
+    },
+    {
+      "name": "pocket zip",
+      "part": "Backpack body",
+      "settings": {
+        "Part": "Pocket zip",
+        "Width": "=W",
+        "Height": "=H",
+        "Depth": "=D",
+        "Pocket width": "=W*0.80",
+        "Pocket height": "=H*0.545",
+        "Pocket depth": "=min(0.05,D*0.32)",
+        "Base height": "=0.075*B",
+        "Fullness": "=F",
+        "Slouch": "=S",
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Fabric": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Base": "Suede",
+        "Piping": "Black webbing",
+        "Thread": "Grey webbing",
+        "Zip tape": "Black zip tape",
+        "Zip coil": "Black plastic",
+        "Zip metal": "Zinc-plated steel"
+      }
+    },
+    {
+      "name": "back band",
+      "path": {
+        "points": [["=LX-0.099", "=Y0-0.009", "=LZ"], ["=LX-0.05", "=Y0", "=LZ"], ["=LX+0.05", "=Y0", "=LZ"], ["=LX+0.099", "=Y0-0.009", "=LZ"]],
+        "smooth": true
+      },
+      "part": "Leather strap",
+      "settings": {
+        "Width": 0.036,
+        "Thickness": 0.0016,
+        "Stitched": true,
+        "Holes": 0,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Edge radius": 0.0004,
+        "Unevenness": 0.35,
+        "Dirt": "=A*0.4",
+        "Edge wear": "=A",
+        "Stitch": 0.004,
+        "Across": [0, 0, 1],
+        "Seed": 3
+      },
+      "materials": {"Leather": "Black webbing", "Thread": "Grey webbing"}
+    },
+    {
+      "name": "haul loop",
+      "path": {
+        "points": [
+          ["=LX-0.032", "=Y0-0.0165", "=LZ-0.004"],
+          ["=LX-0.034", "=Y0-0.009", "=LZ+0.026"],
+          ["=LX-0.020", "=Y0+0.012", "=LZ+0.056"],
+          ["=LX+0.020", "=Y0+0.012", "=LZ+0.056"],
+          ["=LX+0.034", "=Y0-0.009", "=LZ+0.026"],
+          ["=LX+0.032", "=Y0-0.0165", "=LZ-0.004"]
+        ],
+        "smooth": true
+      },
+      "part": "Leather strap",
+      "settings": {
+        "Width": 0.024,
+        "Thickness": 0.0018,
+        "Stitched": false,
+        "Holes": 0,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Edge radius": 0.0004,
+        "Unevenness": 0.35,
+        "Dirt": "=A*0.4",
+        "Edge wear": "=A",
+        "Across": [0, 1, 0],
+        "Seed": 4
+      },
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+    },
+    {
+      "name": "left shoulder strap",
+      "path": {
+        "points": [
+          ["=LX+-1*0.056", "=Y0-0.004", "=LZ-0.014"],
+          ["=LX+-1*0.056", "=Y0-0.003", "=LZ+0.012"],
+          ["=LX+-1*0.057", "=Y0+0.010", "=LZ+0.031"],
+          ["=LX*0.5+-1*(0.062)", "=Y0+0.036", "=LZ+0.014"],
+          ["=LX*0.5+-1*(0.072)", "=EY+0.010", "=LZ-(LZ-ZE)*0.30"],
+          ["=LX*0.5+-1*(0.084)", "=EY+0.012", "=LZ-(LZ-ZE)*0.62"],
+          ["=LX*0.5+-1*(XE)", "=EY", "=ZE+0.03"],
+          ["=LX*0.5+-1*(XE+0.004)", "=EY-0.008", "=ZE"]
+        ],
+        "smooth": true
+      },
+      "part": "Padded strap",
+      "settings": {"Across": [-1, 0, 0], "Sway": 0.012, "End width": 0.036, "Seed": 5, "Edge wear": "=A"},
+      "materials": {
+        "Cover": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Edge": "Black webbing",
+        "Thread": "Grey webbing"
+      }
+    },
+    {
+      "name": "left adjuster",
+      "at": ["=LX*0.5+-1*(XE+0.0062)", "=EY-0.0135", "=ZE-0.017"],
+      "x": [-0.12, -0.26, -0.958],
+      "y": [-1, 0, 0.125],
+      "part": "Strap adjuster",
+      "settings": {"Seed": 7, "Edge wear": "=A"},
+      "materials": {"Plastic": "Black plastic"}
+    },
+    {
+      "name": "left webbing",
+      "path": {
+        "points": [
+          ["=LX*0.5+-1*(XE+0.003)", "=EY-0.0085", "=ZE+0.016"],
+          ["=LX*0.5+-1*(XE+0.006)", "=EY-0.0125", "=ZE-0.012"],
+          ["=LX*0.5+-1*(XE+0.009)", "=EY-0.0165", "=ZE-0.030"],
+          ["=LX*0.5+-1*(XE*0.45+(W/2)*0.55)", "=EY*0.38", "=ZE*0.62"],
+          ["=LX*0.5+-1*(W/2-0.018)", 0.006, 0.05],
+          ["=LX*0.5+-1*(W/2-0.015)", -0.006, 0.04]
+        ],
+        "smooth": true
+      },
+      "part": "Leather strap",
+      "settings": {
+        "Width": 0.025,
+        "Thickness": 0.0014,
+        "Stitched": false,
+        "Holes": 0,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Edge radius": 0.0004,
+        "Unevenness": 0.35,
+        "Dirt": "=A*0.4",
+        "Edge wear": "=A",
+        "Across": [-1, 0, 0],
+        "Seed": 9
+      },
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+    },
+    {
+      "name": "left loose end",
+      "path": {
+        "points": [
+          ["=LX*0.5+-1*(XE+0.0055)", "=EY-0.0085", "=ZE-0.014"],
+          ["=LX*0.5+-1*(XE+0.008)", "=EY-0.004", "=ZE-0.026"],
+          ["=LX*0.5+-1*(XE+0.010)", "=EY+0.002", "=ZE-0.05"],
+          ["=LX*0.5+-1*(XE+0.006)", "=EY+0.001", "=max(0.03,ZE-0.085)"]
+        ],
+        "smooth": true
+      },
+      "part": "Leather strap",
+      "settings": {
+        "Width": 0.025,
+        "Thickness": 0.0014,
+        "Stitched": false,
+        "Holes": 0,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Edge radius": 0.0004,
+        "Unevenness": 0.35,
+        "Dirt": "=A*0.4",
+        "Edge wear": "=A",
+        "Across": [-1, 0, 0],
+        "Seed": 11
+      },
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+    },
+    {
+      "name": "right shoulder strap",
+      "path": {
+        "points": [
+          ["=LX+1*0.056", "=Y0-0.004", "=LZ-0.014"],
+          ["=LX+1*0.056", "=Y0-0.003", "=LZ+0.012"],
+          ["=LX+1*0.057", "=Y0+0.010", "=LZ+0.031"],
+          ["=LX*0.5+1*(0.062)", "=Y0+0.036", "=LZ+0.014"],
+          ["=LX*0.5+1*(0.072)", "=EY+0.010", "=LZ-(LZ-ZE)*0.30"],
+          ["=LX*0.5+1*(0.084)", "=EY+0.012", "=LZ-(LZ-ZE)*0.62"],
+          ["=LX*0.5+1*(XE)", "=EY", "=ZE+0.03"],
+          ["=LX*0.5+1*(XE+0.004)", "=EY-0.008", "=ZE"]
+        ],
+        "smooth": true
+      },
+      "part": "Padded strap",
+      "settings": {"Across": [-1, 0, 0], "Sway": -0.012, "End width": 0.036, "Seed": 6, "Edge wear": "=A"},
+      "materials": {
+        "Cover": {"choose": "=C", "from": ["Navy pack cloth", "Black pack cloth", "Red pack cloth", "Green pack cloth", "Grey pack cloth"]},
+        "Edge": "Black webbing",
+        "Thread": "Grey webbing"
+      }
+    },
+    {
+      "name": "right adjuster",
+      "at": ["=LX*0.5+1*(XE+0.0062)", "=EY-0.0135", "=ZE-0.017"],
+      "x": [0.12, -0.26, -0.958],
+      "y": [-1, 0, -0.125],
+      "part": "Strap adjuster",
+      "settings": {"Seed": 8, "Edge wear": "=A"},
+      "materials": {"Plastic": "Black plastic"}
+    },
+    {
+      "name": "right webbing",
+      "path": {
+        "points": [
+          ["=LX*0.5+1*(XE+0.003)", "=EY-0.0085", "=ZE+0.016"],
+          ["=LX*0.5+1*(XE+0.006)", "=EY-0.0125", "=ZE-0.012"],
+          ["=LX*0.5+1*(XE+0.009)", "=EY-0.0165", "=ZE-0.030"],
+          ["=LX*0.5+1*(XE*0.45+(W/2)*0.55)", "=EY*0.38", "=ZE*0.62"],
+          ["=LX*0.5+1*(W/2-0.018)", 0.006, 0.05],
+          ["=LX*0.5+1*(W/2-0.015)", -0.006, 0.04]
+        ],
+        "smooth": true
+      },
+      "part": "Leather strap",
+      "settings": {
+        "Width": 0.025,
+        "Thickness": 0.0014,
+        "Stitched": false,
+        "Holes": 0,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Edge radius": 0.0004,
+        "Unevenness": 0.35,
+        "Dirt": "=A*0.4",
+        "Edge wear": "=A",
+        "Across": [-1, 0, 0],
+        "Seed": 10
+      },
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+    },
+    {
+      "name": "right loose end",
+      "path": {
+        "points": [
+          ["=LX*0.5+1*(XE+0.0055)", "=EY-0.0085", "=ZE-0.014"],
+          ["=LX*0.5+1*(XE+0.008)", "=EY-0.004", "=ZE-0.026"],
+          ["=LX*0.5+1*(XE+0.010)", "=EY+0.002", "=ZE-0.05"],
+          ["=LX*0.5+1*(XE+0.006)", "=EY+0.001", "=max(0.03,ZE-0.085)"]
+        ],
+        "smooth": true
+      },
+      "part": "Leather strap",
+      "settings": {
+        "Width": 0.025,
+        "Thickness": 0.0014,
+        "Stitched": false,
+        "Holes": 0,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Edge radius": 0.0004,
+        "Unevenness": 0.35,
+        "Dirt": "=A*0.4",
+        "Edge wear": "=A",
+        "Across": [-1, 0, 0],
+        "Seed": 12
+      },
+      "materials": {"Leather": "Black webbing", "Thread": "Black webbing"}
+    }
+  ],
+  "ready_made": [
+    {"name": "Backpack"},
+    {"name": "Backpack black plain", "settings": {"Colour": 1, "Suede base": 0}},
+    {"name": "Backpack red", "settings": {"Colour": 2, "Fullness": 0.05, "Slouch": 0.9}},
+    {"name": "Backpack small green", "settings": {"Width": 0.27, "Height": 0.36, "Depth": 0.13, "Colour": 3}}
+  ]
+}
